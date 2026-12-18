@@ -21,8 +21,16 @@ export function ProjectCard({
       <ProjectImage project={p} />
       <div className="flex flex-col">
         <p className={mono}>{`0${i + 1} / ${p.discipline.toUpperCase()}`}</p>
-        <h2 className="my-1.5 font-serif text-[34px] leading-[1.08]">{p.name}</h2>
+        <h2 className="my-1.5  text-[24px] leading-[1.08]">{p.name}</h2>
         <p className={`text-[13.5px] ${body}`}>{p.summary}</p>
+        <a
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 self-start text-[13px] font-bold text-[#4d5a40] underline-offset-4 hover:underline"
+        >
+          Visit website ↗
+        </a>
       </div>
     </div>
   );
@@ -33,26 +41,30 @@ export function WorkIntro({ go }: { go: Go }): ReactNode {
     <>
       <Row top a="PERSONAL DOSSIER" b="03 / PROJECTS" />
       <p className={`mt-12 ${mono}`}>A SOFTWARE PORTFOLIO / VOL. 01</p>
-      <h1 className="mt-5 font-serif text-[80px] leading-[.9] lg:text-[96px]">Projects<em>.</em></h1>
+      <h1 className="mt-5 font-serif text-[45px] leading-[.9] lg:text-[45px]">
+        Projects<em>.</em>
+      </h1>
       <p className={`mt-10 max-w-[380px] text-[17px] ${body}`}>
-        A closer look at some of the products I have built and the decisions behind them.
+        A closer look at some of the products I have built and the decisions
+        behind them.
       </p>
       {projects.length > 0 && (
         <>
-          <p className={`mt-8 border-t pt-4 ${line} ${mono}`}>IN THIS CHAPTER</p>
+          <p className={`mt-8 border-t pt-4 ${line} ${mono}`}>
+            IN THIS CHAPTER
+          </p>
           <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5">
             {projects.map((p) => (
-              <span
-                key={p.id}
-                className="font-serif text-[18px] leading-snug"
-              >
+              <span key={p.id} className="font-serif text-[18px] leading-snug">
                 {p.name}
               </span>
             ))}
           </div>
         </>
       )}
-      <PageLink go={go} to={0}>Back to résumé</PageLink>
+      <PageLink go={go} to={0}>
+        Back to resume
+      </PageLink>
       <Row a="03" b="MUHAMMED BOJANG / PORTFOLIO" />
     </>
   );

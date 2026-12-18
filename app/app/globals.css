@@ -8,12 +8,106 @@
 
 @layer base {
   body {
-    @apply bg-[#252c23] font-sans text-sm text-[#efead8];
+    @apply bg-[#0F172A] font-sans text-sm text-[#efead8];
   }
 }
 
 .fit-screen-inner {
   zoom: 1;
+}
+
+.sheet-left::after,
+.sheet-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: var(--gutter-w, 0px);
+  opacity: var(--gutter-o, 0);
+  pointer-events: none;
+  transition:
+    width 0.75s ease,
+    opacity 0.75s ease;
+}
+
+.sheet-left::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgb(34 30 18 / 0.95) 0%,
+    rgb(34 30 18 / 0.62) 10%,
+    rgb(34 30 18 / 0.32) 28%,
+    rgb(34 30 18 / 0.14) 52%,
+    rgb(34 30 18 / 0.04) 78%,
+    transparent 100%
+  );
+}
+
+.sheet-right::after {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgb(34 30 18 / 0.95) 0%,
+    rgb(34 30 18 / 0.62) 10%,
+    rgb(34 30 18 / 0.32) 28%,
+    rgb(34 30 18 / 0.14) 52%,
+    rgb(34 30 18 / 0.04) 78%,
+    transparent 100%
+  );
+}
+
+.book-stack {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  background-repeat: no-repeat;
+  background-size: 11px 100%;
+  transition: width 0.75s ease;
+}
+
+.book-stack-left {
+  right: 100%;
+  border-radius: 6px 0 0 6px;
+  background-position: right center;
+  background-image:
+    linear-gradient(
+      to right,
+      rgb(40 34 20 / 0.2),
+      transparent 30%,
+      transparent 75%,
+      rgb(40 34 20 / 0.08)
+    ),
+    repeating-linear-gradient(
+      to right,
+      #f4efdd 0 1.5px,
+      #d7ceb4 1.5px 2.5px,
+      #ebe4cf 2.5px 4px,
+      #b8ae93 4px 4.5px
+    );
+  box-shadow: -3px 7px 14px rgb(0 0 0 / 0.24);
+}
+
+.book-stack-right {
+  left: 100%;
+  border-radius: 0 6px 6px 0;
+  background-position: left center;
+  background-image:
+    linear-gradient(
+      to left,
+      rgb(40 34 20 / 0.2),
+      transparent 30%,
+      transparent 75%,
+      rgb(40 34 20 / 0.08)
+    ),
+    repeating-linear-gradient(
+      to right,
+      #f4efdd 0 1.5px,
+      #d7ceb4 1.5px 2.5px,
+      #ebe4cf 2.5px 4px,
+      #b8ae93 4px 4.5px
+    );
+  box-shadow: 3px 7px 14px rgb(0 0 0 / 0.24);
 }
 
 @keyframes turn-next {

@@ -4,6 +4,7 @@ import Sheet from './Sheet';
 import PageTurn from './PageTurn';
 import Cover from './Cover';
 import CoverLeaf from './CoverLeaf';
+import PageEdges from './PageEdges';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { createBook } from '@/components/spreads';
@@ -166,6 +167,20 @@ export default function Book() {
   const left = spreads[leftAt](go).left;
   const right = spreads[rightAt](go).right;
   const shown = phase === 'open';
+  // Keep the opening and closing spreads in line with their neighbours instead
+  // of pushing the gutter shadow and page stacks to their most extreme
+  // thicknesses. With 4 spreads, pages 0–1 share the first inner state and
+  // pages 2–3 share the second.
+  const spreadCount = spreads.length;
+  const progress =
+    spreadCount <= 2
+      ? spreadCount === 2
+        ? 0.5
+        : 0
+      : Math.min(
+          (spreadCount - 2) / (spreadCount - 1),
+          Math.max(1 / (spreadCount - 1), page / (spreadCount - 1)),
+        );
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 md:px-[6.67%]">
@@ -201,15 +216,16 @@ export default function Book() {
             <Cover />
           </div>
         )}
+        <PageEdges progress={progress} showLeft={phase !== 'closed'} />
         <div
           className={`h-full min-h-0 overflow-hidden ${shown ? '' : 'max-lg:hidden lg:invisible'}`}
         >
-          <Sheet side="left">{left}</Sheet>
+          <Sheet side="left" progress={progress}>{left}</Sheet>
         </div>
         <div
           className={`h-full min-h-0 overflow-hidden ${shown || phase === 'opening' ? '' : 'max-lg:hidden lg:invisible'}`}
         >
-          <Sheet side="right">{right}</Sheet>
+          <Sheet side="right" progress={progress}>{right}</Sheet>
         </div>
 
         {!shown && (

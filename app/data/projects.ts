@@ -26,10 +26,11 @@ export const projects: Project[] = [
     ],
     image: '/projects/syfters.png',
     imageNote: 'FIG. 01 / MARKETPLACE OVERVIEW',
+    url: 'https://syfters1.com',
   },
   {
     id: 'farm-erp',
-    name: 'Farm ERP (NAMIS)',
+    name: 'Farm ERP ',
     summary:
       'A multi-tenant farm management platform with a national agriculture layer for registering farmers, monitoring production and reporting across The Gambia.',
     discipline: 'Web app',
@@ -50,6 +51,9 @@ export const projects: Project[] = [
         'Government users get dedicated read-only analytics services over existing tables, with no duplicated operational data and missing values shown as “not recorded” rather than estimated.',
       ],
     ],
+    url: 'https://farm-erp-two.vercel.app',
+    image: '/projects/farm-erp.png',
+    imageNote: 'FIG. 01 / LOGIN',
   },
   {
     id: 'turfaura',
@@ -76,10 +80,11 @@ export const projects: Project[] = [
     ],
     image: '/projects/turfaura.png',
     imageNote: 'FIG. 01 / PITCH MARKETPLACE',
+    url: 'https://turfaura.vercel.app',
   },
   {
     id: 'dinehub',
-    name: 'DineHub (Chopsass)',
+    name: 'DineHub',
     summary:
       'A multi-tenant restaurant platform with QR table ordering, live kitchen and order updates, and a back office for menus, staff, inventory, expenses and reports.',
     discipline: 'Web app',
@@ -100,6 +105,36 @@ export const projects: Project[] = [
         'Socket.IO rooms separate staff-only restaurant updates from public order and table status rooms, so every client gets live updates without cross-tenant leaks.',
       ],
     ],
+    url: 'https://chopsass.onrender.com/',
+    image: '/projects/dinehub.png',
+    imageNote: 'FIG. 01 / QR ORDERING PLATFORM',
+  },
+  {
+    id: 'amadeo-shoes',
+    name: 'Amadeo Shoes',
+    summary:
+      'A shoe storefront and admin workspace with product browsing, cart, Supabase auth and storage, order and message management, plus an Amazon affiliate buy option.',
+    discipline: 'Web app',
+    role: 'Full-stack developer',
+    year: '2025',
+    challenge:
+      'A small shoe brand needed a storefront that could sell directly from its own catalogue while also letting customers buy some items through Amazon. The admin side had to manage products, orders, customer questions and revenue without requiring a separate back-office tool.',
+    approach:
+      'I built the store and admin in Next.js App Router with TypeScript, Tailwind, Prisma/PostgreSQL and Supabase. The storefront includes product listing, product detail pages, cart state and an Amazon buy button that redirects to an affiliate link. The admin area includes dashboard stats and revenue charts, product creation, order views and a threaded message inbox. The Prisma schema covers products, categories, orders, order items, reviews, messages and customers.',
+    heading: 'Direct storefront with Amazon fallback and admin tools',
+    decisions: [
+      [
+        'Support two purchase paths on one product',
+        'Products can carry an Amazon ASIN and URL, so the storefront can either add an item to the cart or hand the customer off to Amazon without duplicating catalogue entries.',
+      ],
+      [
+        'Keep admin messaging in the same schema',
+        'Customer contact messages, replies and status sit alongside orders and products, giving the admin one place to follow up on sales and questions.',
+      ],
+    ],
+    url: 'https://amadeo-shoes.vercel.app',
+    image: '/projects/amadeo-shoes.png',
+    imageNote: 'FIG. 01 / STOREFRONT',
   },
   {
     id: 'portfolio-v1',
@@ -126,29 +161,6 @@ export const projects: Project[] = [
     ],
     image: '/projects/portfolio-v1.png',
     imageNote: 'FIG. 01 / PORTFOLIO V1 HOME',
-  },
-  {
-    id: 'amadeo-shoes',
-    name: 'Amadeo Shoes',
-    summary:
-      'A shoe storefront and admin workspace with product browsing, cart, Supabase auth and storage, order and message management, plus an Amazon affiliate buy option.',
-    discipline: 'Web app',
-    role: 'Full-stack developer',
-    year: '2025',
-    challenge:
-      'A small shoe brand needed a storefront that could sell directly from its own catalogue while also letting customers buy some items through Amazon. The admin side had to manage products, orders, customer questions and revenue without requiring a separate back-office tool.',
-    approach:
-      'I built the store and admin in Next.js App Router with TypeScript, Tailwind, Prisma/PostgreSQL and Supabase. The storefront includes product listing, product detail pages, cart state and an Amazon buy button that redirects to an affiliate link. The admin area includes dashboard stats and revenue charts, product creation, order views and a threaded message inbox. The Prisma schema covers products, categories, orders, order items, reviews, messages and customers.',
-    heading: 'Direct storefront with Amazon fallback and admin tools',
-    decisions: [
-      [
-        'Support two purchase paths on one product',
-        'Products can carry an Amazon ASIN and URL, so the storefront can either add an item to the cart or hand the customer off to Amazon without duplicating catalogue entries.',
-      ],
-      [
-        'Keep admin messaging in the same schema',
-        'Customer contact messages, replies and status sit alongside orders and products, giving the admin one place to follow up on sales and questions.',
-      ],
-    ],
+    url: 'https://mahad8v.github.io/muhammed-portfolio/',
   },
 ];

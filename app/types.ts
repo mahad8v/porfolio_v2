@@ -16,4 +16,5 @@ export type Project = {
   decisions: [string, string][]; // two items: [title, description]
   image?: string;        // e.g. '/projects/my-app.png' (file in public/projects)
   imageNote?: string;    // small caption under the picture
+  url: string;           // live project website, opened in a new tab
 };
