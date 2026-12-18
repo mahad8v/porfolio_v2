@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+}
+
+@layer base {
+  body {
+    @apply bg-[#252c23] font-sans text-sm text-[#efead8];
+  }
+}
+
+@keyframes turn-next { from { transform: rotateY(0); width: 55.85cqw } to { transform: rotateY(-180deg); width: 44.15cqw } }
+@keyframes turn-prev { from { transform: rotateY(0); width: 44.15cqw } to { transform: rotateY(180deg); width: 55.85cqw } }
+@keyframes fade { from { opacity: 0 } }

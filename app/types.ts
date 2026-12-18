@@ -1,0 +1,19 @@
+import type { ReactNode } from 'react';
+
+export type Go = (page: number) => void;
+export type Spread = { left: ReactNode; right: ReactNode };
+
+export type Project = {
+  id: string;            // used in the page address, e.g. #my-app
+  name: string;
+  summary: string;
+  discipline: string;    // e.g. 'Mobile app'
+  role: string;
+  year: string;
+  challenge: string;
+  approach: string;
+  heading: string;
+  decisions: [string, string][]; // two items: [title, description]
+  image?: string;        // e.g. '/projects/my-app.png' (file in public/projects)
+  imageNote?: string;    // small caption under the picture
+};

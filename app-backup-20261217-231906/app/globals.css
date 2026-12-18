@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+}
+
+@layer base {
+  body {
+    @apply bg-[#252c23] font-sans text-sm text-[#efead8];
+  }
+}

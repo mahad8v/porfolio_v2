@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+}
+
+@layer base {
+  body {
+    @apply bg-[#252c23] font-sans text-sm text-[#efead8];
+  }
+}
+
+.fit-screen-inner {
+  zoom: 1;
+}
+
+.page-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #a8b295 transparent;
+}
+
+.page-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.page-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.page-scroll::-webkit-scrollbar-thumb {
+  background: #a8b295;
+  border-radius: 999px;
+}
+
+@keyframes turn-next {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes turn-prev {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
