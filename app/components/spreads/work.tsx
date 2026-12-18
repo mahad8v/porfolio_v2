@@ -9,13 +9,9 @@ import type { Go, Project } from '@/types';
 export function ProjectCard({
   project: p,
   index: i,
-  go,
-  to,
 }: {
   project: Project;
   index: number;
-  go: Go;
-  to: number;
 }) {
   return (
     <div
@@ -27,13 +23,12 @@ export function ProjectCard({
         <p className={mono}>{`0${i + 1} / ${p.discipline.toUpperCase()}`}</p>
         <h2 className="my-1.5 font-serif text-[34px] leading-[1.08]">{p.name}</h2>
         <p className={`text-[13.5px] ${body}`}>{p.summary}</p>
-        <PageLink go={go} to={to}>View case study</PageLink>
       </div>
     </div>
   );
 }
 
-export function WorkIntro({ go, caseStart }: { go: Go; caseStart: number }): ReactNode {
+export function WorkIntro({ go }: { go: Go }): ReactNode {
   return (
     <>
       <Row top a="PERSONAL DOSSIER" b="03 / PROJECTS" />
@@ -46,14 +41,13 @@ export function WorkIntro({ go, caseStart }: { go: Go; caseStart: number }): Rea
         <>
           <p className={`mt-8 border-t pt-4 ${line} ${mono}`}>IN THIS CHAPTER</p>
           <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5">
-            {projects.map((p, i) => (
-              <button
+            {projects.map((p) => (
+              <span
                 key={p.id}
-                onClick={() => go(caseStart + i)}
-                className="font-serif text-[18px] leading-snug underline-offset-4 hover:underline"
+                className="font-serif text-[18px] leading-snug"
               >
                 {p.name}
-              </button>
+              </span>
             ))}
           </div>
         </>
@@ -66,13 +60,9 @@ export function WorkIntro({ go, caseStart }: { go: Go; caseStart: number }): Rea
 
 export function WorkArchiveSide({
   indices,
-  go,
-  caseStart,
   page,
 }: {
   indices: number[];
-  go: Go;
-  caseStart: number;
   page: number;
 }): ReactNode {
   return (
@@ -81,7 +71,7 @@ export function WorkArchiveSide({
       <div className="min-h-0 flex-1 overflow-hidden">
         {indices.map((i) => {
           const p = projects[i];
-          return <ProjectCard key={p.id} project={p} index={i} go={go} to={caseStart + i} />;
+          return <ProjectCard key={p.id} project={p} index={i} />;
         })}
       </div>
       <Row a="PROJECTS" b={pad(page)} />

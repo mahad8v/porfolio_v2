@@ -4,11 +4,10 @@ import Title from '@/components/ui/Title';
 import { jobs } from '@/data/jobs';
 import { projects } from '@/data/projects';
 import { profile, skills, alsoWorked } from '@/data/profile';
-import type { Go, Spread } from '@/types';
+import type { Spread } from '@/types';
 
-export default function resume(caseStart: number) {
-  return (go: Go): Spread => {
-    return {
+export default function resume(): Spread {
+  return {
     left: <>
       <Row top a="PERSONAL DOSSIER" b="01 / PROFILE" />
       <Title a={profile.first} b={profile.last} />
@@ -19,9 +18,9 @@ export default function resume(caseStart: number) {
         <h2 className={`mt-6 border-t pt-4 font-serif text-[34px] ${line}`}>Projects</h2>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
           {projects.map((p, i) => (
-            <button key={p.id} onClick={() => go(caseStart + i)} className="text-left text-[13px] font-bold leading-snug text-[#4d5a40] underline-offset-4 hover:underline">
-              {`0${i + 1} ${p.name} ↗`}
-            </button>
+            <span key={p.id} className="text-left text-[13px] font-bold leading-snug text-[#4d5a40]">
+              {`0${i + 1} ${p.name}`}
+            </span>
           ))}
         </div>
       </>}
@@ -46,6 +45,5 @@ export default function resume(caseStart: number) {
       </div>
       <Row a="" b="02" />
     </>,
-    };
   };
 }

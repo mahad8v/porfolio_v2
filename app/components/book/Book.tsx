@@ -176,12 +176,12 @@ export default function Book() {
       >
         <div data-measure-left className="px-6 lg:px-12">
           {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} go={go} to={0} />
+            <ProjectCard key={p.id} project={p} index={i} />
           ))}
         </div>
         <div data-measure-right className="px-6 lg:px-14">
           {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} go={go} to={0} />
+            <ProjectCard key={p.id} project={p} index={i} />
           ))}
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function Book() {
 
       <main
         key={fadeKey}
-        className={`relative mt-6 grid rounded-md [container-type:inline-size] [perspective:2500px] max-lg:animate-[fade_.4s] lg:h-[817px] lg:grid-cols-[minmax(0,551fr)_minmax(0,697fr)] lg:grid-rows-[817px] lg:overflow-hidden lg:transition-transform lg:duration-[1100ms] lg:ease-in-out ${shown ? 'shadow-2xl lg:translate-x-0' : phase === 'opening' ? 'lg:translate-x-0' : 'lg:translate-x-[-22.07%]'}`}
+        className={`relative mt-6 grid rounded-md [container-type:inline-size] [perspective:2500px] max-lg:animate-[fade_.4s] lg:h-[817px] lg:grid-cols-[minmax(0,551fr)_minmax(0,697fr)] lg:grid-rows-[817px] lg:transition-transform lg:duration-[1100ms] lg:ease-in-out ${shown ? 'shadow-2xl lg:translate-x-0' : phase === 'opening' ? 'lg:translate-x-0' : 'lg:translate-x-[-22.07%]'}`}
       >
         {phase === 'closed' && (
           <div className="h-[520px] lg:hidden">

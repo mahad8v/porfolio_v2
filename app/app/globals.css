@@ -16,24 +16,6 @@
   zoom: 1;
 }
 
-.page-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #a8b295 transparent;
-}
-
-.page-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.page-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.page-scroll::-webkit-scrollbar-thumb {
-  background: #a8b295;
-  border-radius: 999px;
-}
-
 @keyframes turn-next {
   from {
     transform: rotateY(0);
