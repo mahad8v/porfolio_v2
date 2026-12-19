@@ -42,7 +42,7 @@ export default function resume(): Spread {
     ),
     right: (
       <>
-        <Row top a="CURRICULUM VITAE" b="02 / RÉSUMÉ" />
+        <Row top a="CURRICULUM VITAE" b="02 / RESUME" />
         <h2 className="mt-4 mb-2 text-[34px] leading-tight">Experience</h2>
         {jobs.map(([date, title, company, text]) => (
           <article
