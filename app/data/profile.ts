@@ -22,11 +22,11 @@ export const profile = {
 export const skills: [string, string][] = [
   [
     'Frontend',
-    'HTML5, CSS3, Tailwind CSS, TypeScript, React, React Native, Angular, Redux, TanStack Query',
+    'HTML5, CSS3, SCSS, Tailwind CSS, TypeScript, React, React Native, Angular, Redux, TanStack Query',
   ],
   ['Backend', 'Node.js, Express.js, NestJS'],
   ['Database', 'MongoDB, PostgreSQL'],
-  ['Other tools', 'Git, GitHub, Jira, Slack'],
+  ['Other tools', 'Git, GitHub, Jira, Slack, Linux'],
 ];
 
 export const alsoWorked = [
