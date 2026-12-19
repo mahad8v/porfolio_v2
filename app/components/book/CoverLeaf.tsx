@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Cover from './Cover';
 import Sheet from './Sheet';
+import { BOOK_OPEN_DURATION_MS } from './timing';
 
 type Props = { back: ReactNode; opening: boolean; onDone: () => void };
 
@@ -11,7 +12,12 @@ export default function CoverLeaf({ back, opening, onDone }: Props) {
   return (
     <div
       onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}
-      className={`pointer-events-none absolute inset-y-0 left-[44.15cqw] z-10 w-[55.85cqw] origin-left transform-3d max-lg:hidden ${opening ? 'animate-[turn-next_1.1s_ease-in-out_forwards]' : ''}`}
+      style={
+        opening
+          ? { animation: `turn-next ${BOOK_OPEN_DURATION_MS}ms ease-in-out forwards` }
+          : undefined
+      }
+      className="pointer-events-none absolute inset-y-0 left-[44.15cqw] z-10 w-[55.85cqw] origin-left transform-3d max-lg:hidden"
     >
       <div className="absolute inset-0 backface-hidden">
         <Cover />

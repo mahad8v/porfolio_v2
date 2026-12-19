@@ -25,19 +25,12 @@ export default function contact(index: number) {
             about a role or a project, a short note about the work and your
             timing is plenty to start.
           </p>
-          <p className={`mt-3 ${mono}`}>● {profile.location.toUpperCase()}</p>
           <div
-            className={`mt-12 flex rounded-2xl items-center gap-4 bg-[#e9e4d1] p-6 ${mono}`}
+            className={`mt-12 flex rounded-2xl items-center gap-4 bg-[#e9e4d1] p-6  text-1xl `}
           >
-            <span className="grid size-24 place-items-center rounded-full border-4 border-double border-[#97a085] text-4xl">
-              ✉
-            </span>
             <p>
-              ≈≈≈≈≈≈
-              <br />
               {profile.location.toUpperCase()}
               <br />
-              {profile.first.toUpperCase()} / CODE
             </p>
           </div>
           <Row a={pad(l)} b="MUHAMMED BOJANG / PORTFOLIO" />
@@ -57,18 +50,21 @@ export default function contact(index: number) {
           </p>
           <a
             href={`mailto:${profile.email}`}
-            className="mt-4 flex items-center justify-between rounded-2xl border border-[#bcc5a8] bg-[#eaeddb] p-6"
+            className="mt-4 flex items-center justify-between rounded-2xl  bg-[#e9e4d1] p-6"
           >
+            <span className="grid size-20 place-items-center rounded-full border-5 text-[#97a085] border-double border-[#97a085] text-3xl">
+              ✉
+            </span>
             <span>
               <span className={mono}>EMAIL</span>
-              <span className="block break-all text-[24px]">
+              <span className="block break-all text-[18px]">
                 {profile.email}
               </span>
             </span>
             ↗
           </a>
           <p className={`mt-8 border-t pt-6 ${line} ${mono}`}>02 / ELSEWHERE</p>
-          <h2 className="mb-3 font-serif text-[40px]">Find me online</h2>
+          <h2 className="mb-3  text-[30px]">Find me online</h2>
           {links.map(([n, d, href]) => (
             <a
               key={n}
@@ -86,7 +82,7 @@ export default function contact(index: number) {
             onClick={() => go(0)}
             className="mt-10 self-start font-bold text-[#4d5a40]"
           >
-            ← Back to résumé
+            ← Back to resume
           </button>
           <Row a="END OF VOLUME 01" b={pad(r)} />
         </>

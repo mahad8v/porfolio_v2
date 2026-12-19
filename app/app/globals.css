@@ -8,7 +8,41 @@
 
 @layer base {
   body {
-    @apply bg-[#0F172A] font-sans text-sm text-[#efead8];
+    @apply bg-[#070b14] font-sans text-sm text-[#efead8];
+  }
+}
+
+.atmosphere-fallback {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 28%, rgb(255 200 118 / 0.13), transparent 40%),
+    radial-gradient(circle at 22% 82%, rgb(45 82 148 / 0.22), transparent 48%),
+    linear-gradient(to bottom, #050812, #0e1422 55%, #0b101b);
+}
+
+.atmosphere-fallback::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 68% 32%, rgb(255 190 104 / 0.11), transparent 34%);
+  animation: atmosphere-breathe 6s ease-in-out infinite;
+}
+
+@keyframes atmosphere-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-1%, 1%, 0) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere-fallback::before {
+    animation: none;
   }
 }
 

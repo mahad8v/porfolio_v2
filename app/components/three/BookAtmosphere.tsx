@@ -602,10 +602,11 @@ export default function BookAtmosphere() {
         aria-hidden
         className="pointer-events-none fixed inset-0 z-0"
       >
+        <div className="atmosphere-fallback absolute inset-0" />
         <div
           ref={backHostRef}
           data-atmosphere="back"
-          className="size-full opacity-0 transition-opacity duration-[1200ms]"
+          className="absolute inset-0 opacity-0 transition-opacity duration-500"
         />
       </div>
       <div
@@ -615,7 +616,7 @@ export default function BookAtmosphere() {
         <div
           ref={frontHostRef}
           data-atmosphere="front"
-          className="size-full opacity-0 transition-opacity duration-[1200ms]"
+          className="absolute inset-0 opacity-0 transition-opacity duration-500"
         />
       </div>
     </>

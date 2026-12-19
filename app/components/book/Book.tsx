@@ -16,6 +16,10 @@ import {
 } from '@/components/spreads/pagination';
 import { projects } from '@/data/projects';
 import { publishBookState } from '@/components/three/bookState';
+import {
+  BOOK_OPEN_DELAY_MS,
+  BOOK_OPEN_DURATION_MS,
+} from '@/components/book/timing';
 
 type Phase = 'closed' | 'opening' | 'open';
 const canAnimate = () =>
@@ -140,7 +144,7 @@ export default function Book() {
     let t: ReturnType<typeof setTimeout>;
     let stop = false;
     document.fonts.ready.then(() => {
-      if (!stop) t = setTimeout(open, 700);
+      if (!stop) t = setTimeout(open, BOOK_OPEN_DELAY_MS);
     });
     return () => {
       stop = true;
@@ -214,14 +218,15 @@ export default function Book() {
 
       <main
         key={fadeKey}
-        className={`relative mt-6 grid rounded-md [container-type:inline-size] [perspective:2500px] max-lg:animate-[fade_.4s] lg:h-[817px] lg:grid-cols-[minmax(0,551fr)_minmax(0,697fr)] lg:grid-rows-[817px] lg:transition-transform lg:duration-[1100ms] lg:ease-in-out ${shown ? 'shadow-2xl lg:translate-x-0' : phase === 'opening' ? 'lg:translate-x-0' : 'lg:translate-x-[-22.07%]'}`}
+        style={{ transitionDuration: `${BOOK_OPEN_DURATION_MS}ms` }}
+        className={`relative mt-6 grid rounded-md [container-type:inline-size] [perspective:2500px] max-lg:animate-[fade_.4s] lg:h-[817px] lg:grid-cols-[minmax(0,551fr)_minmax(0,697fr)] lg:grid-rows-[817px] lg:transition-transform lg:ease-in-out ${shown ? 'shadow-2xl lg:translate-x-0' : phase === 'opening' ? 'lg:translate-x-0' : 'lg:translate-x-[-22.07%]'}`}
       >
         {phase === 'closed' && (
           <div className="h-[520px] lg:hidden">
             <Cover />
           </div>
         )}
-        <PageEdges progress={progress} showLeft={phase !== 'closed'} />
+        {shown && <PageEdges progress={progress} />}
         <div
           className={`h-full min-h-0 overflow-hidden ${shown ? '' : 'max-lg:hidden lg:invisible'}`}
         >

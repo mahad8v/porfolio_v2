@@ -12,16 +12,25 @@ export default function Cover() {
       <div className="relative flex flex-1 flex-col items-center justify-between py-16 pr-[12%] pl-[16%] text-center lg:py-24">
         <p className="font-mono text-[11px] tracking-[.25em]">{c.volume}</p>
         <div className="flex flex-col items-center">
-          <span className="mb-8 grid size-20 place-items-center rounded-full border border-[#c9a959]/70 font-serif text-3xl italic">{profile.initials}</span>
-          <h1 className="font-serif text-[44px] leading-[.95] lg:text-[76px]">
-            {c.title[0]}<br /><em>{c.title[1]}</em>
+          <span className="mb-8 grid size-20 place-items-center rounded-full border border-[#c9a959]/70 font-serif text-3xl ">
+            {profile.initials}
+          </span>
+          <h1 className="font-serif text-[44px] leading-[.95] lg:text-[46px]">
+            {c.title[0]}
+            <em>{c.title[1]}</em>
           </h1>
           <span className="my-6 block h-px w-24 bg-[#c9a959]/70" />
-          <p className="font-serif text-xl italic lg:text-[26px]">{c.subtitle}</p>
+          <p className="font-serif text-xl italic lg:text-[26px]">
+            {c.subtitle}
+          </p>
         </div>
         <div>
-          <p className="font-mono text-[11px] tracking-[.25em]">{c.author.toUpperCase()}</p>
-          <p className="mt-4 animate-pulse font-mono text-[10px] tracking-[.2em] opacity-70">OPEN THE BOOK ↗</p>
+          <p className="font-mono text-[11px] tracking-[.25em]">
+            {c.author.toUpperCase()}
+          </p>
+          <p className="mt-4 animate-pulse font-mono text-[10px] tracking-[.2em] opacity-70">
+            OPEN THE BOOK ↗
+          </p>
         </div>
       </div>
     </div>
