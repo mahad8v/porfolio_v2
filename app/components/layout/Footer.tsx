@@ -9,7 +9,6 @@ export default function Footer({ page, pageCount, go }: { page: number; pageCoun
         <button onClick={() => go(page - 1)} disabled={page === 0} className="disabled:opacity-30">← Previous page</button>
         <button onClick={() => go(page + 1)} disabled={page === pageCount - 1} className="disabled:opacity-30">Next page →</button>
       </div>
-      <div className="flex gap-6"><a href={profile.linkedin}>LinkedIn ↗</a><a href={profile.github}>GitHub ↗</a></div>
     </footer>
   );
 }

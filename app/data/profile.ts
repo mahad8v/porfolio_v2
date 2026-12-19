@@ -28,8 +28,3 @@ export const skills: [string, string][] = [
   ['Database', 'MongoDB, PostgreSQL'],
   ['Other tools', 'Git, GitHub, Jira, Slack, Linux'],
 ];
-
-export const alsoWorked = [
-  'Data Statistician, Genius Sports (remote, May 2021 – present)',
-  'Satellite Internet Technician, Ministry of Health (Feb – Mar 2023)',
-];

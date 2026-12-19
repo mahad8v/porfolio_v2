@@ -35,13 +35,24 @@ export default function Header({
           </button>
         ))}
       </nav>
-      <a
-        href="/Muhammed_Bojang_CV.pdf"
-        download
-        className="rounded-sm  px-4 py-2.5 text-[13px] font-semibold"
-      >
-        Download Resume
-      </a>
+      <div className="flex items-center gap-5 text-[13px] font-semibold text-[#c3c8b4]">
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-white"
+        >
+          LinkedIn
+        </a>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-white"
+        >
+          GitHub
+        </a>
+      </div>
     </header>
   );
 }

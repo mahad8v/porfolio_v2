@@ -2,8 +2,7 @@ import { line, mono, body } from '@/components/ui/styles';
 import Row from '@/components/ui/Row';
 import Title from '@/components/ui/Title';
 import { jobs } from '@/data/jobs';
-import { projects } from '@/data/projects';
-import { profile, skills, alsoWorked } from '@/data/profile';
+import { profile, skills } from '@/data/profile';
 import type { Spread } from '@/types';
 
 export default function resume(): Spread {
@@ -17,23 +16,17 @@ export default function resume(): Spread {
           {profile.about}
         </p>
         <p className={`mt-4 ${mono}`}>● {profile.location.toUpperCase()}</p>
-        {projects.length > 0 && (
-          <>
-            <h2 className={`mt-6 border-t pt-4  text-[34px] ${line}`}>
-              Projects
-            </h2>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-              {projects.map((p, i) => (
-                <span
-                  key={p.id}
-                  className="text-left text-[13px] font-bold leading-snug text-[#4d5a40]"
-                >
-                  {`0${i + 1} ${p.name}`}
-                </span>
-              ))}
-            </div>
-          </>
-        )}
+        <div className={`mt-6 border-t pt-4 ${line}`}>
+          <h2 className="text-[34px] leading-tight">Skills</h2>
+          <div className="mt-2 grid gap-x-8 gap-y-3 text-[13.5px] leading-5 sm:grid-cols-2">
+            {skills.map(([k, v]) => (
+              <p key={k}>
+                <b className={`block ${mono}`}>{k.toUpperCase()}</b>
+                {v}
+              </p>
+            ))}
+          </div>
+        </div>
         <p className={`mt-6 ${mono}`}>
           LANGUAGES: {profile.languages.toUpperCase()}
         </p>
@@ -57,20 +50,6 @@ export default function resume(): Spread {
             </div>
           </article>
         ))}
-        <p className={`border-t py-2.5 text-[12.5px] leading-5 ${line}`}>
-          <b>Also:</b> {alsoWorked.join(' · ')}
-        </p>
-        <div className={`border-t pt-3 ${line}`}>
-          <h2 className=" text-[34px] leading-tight">Skills</h2>
-          <div className="mt-2 grid gap-x-8 gap-y-3 text-[13.5px] leading-5 sm:grid-cols-2">
-            {skills.map(([k, v]) => (
-              <p key={k}>
-                <b className={`block ${mono}`}>{k.toUpperCase()}</b>
-                {v}
-              </p>
-            ))}
-          </div>
-        </div>
         <Row a="" b="02" />
       </>
     ),
