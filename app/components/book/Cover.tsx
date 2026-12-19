@@ -16,8 +16,7 @@ export default function Cover() {
             {profile.initials}
           </span>
           <h1 className="font-serif text-[44px] leading-[.95] lg:text-[46px]">
-            {c.title[0]}
-            <em>{c.title[1]}</em>
+            {c.title[0]} {c.title[1]}
           </h1>
           <span className="my-6 block h-px w-24 bg-[#c9a959]/70" />
           <p className="font-serif text-xl italic lg:text-[26px]">

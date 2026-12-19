@@ -36,7 +36,7 @@ export default function Header({
         ))}
       </nav>
       <a
-        href="/cv.pdf"
+        href="/Muhammed_Bojang_CV.pdf"
         download
         className="rounded-sm  px-4 py-2.5 text-[13px] font-semibold"
       >

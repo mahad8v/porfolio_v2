@@ -55,9 +55,7 @@ export default function BookCover({ onOpened }: { onOpened: () => void }) {
               PORTFOLIO OF
             </p>
             <h1 className="mt-4 font-serif text-[clamp(4rem,14vw,11rem)] leading-[0.82] tracking-tight">
-              {profile.first}
-              <br />
-              <em className="text-[#c8d3ae]">{profile.last}</em>
+              {profile.first} {profile.last}
             </h1>
             <p className="mt-6 font-serif text-2xl text-[#d7dcc8] italic md:text-4xl">
               {profile.role}
