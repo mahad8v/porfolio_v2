@@ -1,11 +1,6 @@
 const STACK_BASE = 2;
 const STACK_DEPTH = 9;
 
-/**
- * Layered paper edges peeking out at the outer sides of the book. The left
- * stack grows with each spread turned from the right, while the right stack
- * shrinks, so the book always looks like it has pages left on either side.
- */
 export default function PageEdges({
   progress,
   showLeft = true,

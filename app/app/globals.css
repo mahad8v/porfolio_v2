@@ -46,6 +46,20 @@
   }
 }
 
+@layer base {
+  a,
+  button,
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
 .fit-screen-inner {
   zoom: 1;
 }

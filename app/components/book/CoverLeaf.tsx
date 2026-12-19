@@ -5,9 +5,6 @@ import { BOOK_OPEN_DURATION_MS } from './timing';
 
 type Props = { back: ReactNode; opening: boolean; onDone: () => void };
 
-// The front cover. It sits over the right page while the book is closed, then
-// swings open around the spine. Its reverse side carries the left page, so the
-// spread is revealed as one continuous motion with no page flash underneath.
 export default function CoverLeaf({ back, opening, onDone }: Props) {
   return (
     <div

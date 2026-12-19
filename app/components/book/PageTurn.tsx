@@ -11,9 +11,6 @@ type Props = {
   onDone: () => void;
 };
 
-// The turning leaf is always as wide as the right-hand page. The left page is
-// narrower, so the part of the leaf that is not needed is clipped away.
-// Nothing resizes while it turns, which keeps the flip smooth in both directions.
 export default function PageTurn({
   from,
   page,

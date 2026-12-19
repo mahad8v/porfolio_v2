@@ -7,10 +7,6 @@ import type { Go, Spread } from '@/types';
 export type SpreadFactory = (go: Go) => Spread;
 export type BookModel = { spreads: SpreadFactory[]; ids: string[] };
 
-/**
- * Builds the full book around the measured project-archive pages:
- * résumé, archive spreads (first one paired with the work intro), then contact.
- */
 export function createBook(archivePages: ArchivePage[]): BookModel {
   const spreads: SpreadFactory[] = [() => resume()];
   const ids = ['resume'];

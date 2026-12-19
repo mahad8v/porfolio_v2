@@ -13,11 +13,6 @@ function range(start: number, end: number) {
   return Array.from({ length: end - start }, (_, i) => start + i);
 }
 
-/**
- * Packs project indices into archive pages in reading order.
- * The first spread's left page is the intro, so its first project side is right.
- * Every following spread has a left and a right project side.
- */
 export function packArchivePages(
   leftHeights: number[],
   rightHeights: number[],

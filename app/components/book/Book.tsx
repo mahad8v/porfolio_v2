@@ -39,8 +39,8 @@ export default function Book() {
   const [phase, setPhase] = useState<Phase>('closed');
   const [page, setPage] = useState(0);
   const [from, setFrom] = useState<number | null>(null);
-  const [revealed, setRevealed] = useState(false); // true once a page turn starts painting
-  const [fadeKey, setFadeKey] = useState(0); // re-triggers the mobile page fade
+  const [revealed, setRevealed] = useState(false);
+  const [fadeKey, setFadeKey] = useState(0);
   const [archivePages, setArchivePages] =
     useState<ArchivePage[]>(defaultArchivePages);
   const measureRef = useRef<HTMLDivElement>(null);
