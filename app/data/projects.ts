@@ -30,7 +30,7 @@ export const projects: Project[] = [
   },
   {
     id: 'farm-erp',
-    name: 'Farm ERP ',
+    name: 'Farm ERP',
     summary:
       'A multi-tenant farm management platform with a national agriculture layer for registering farmers, monitoring production and reporting across The Gambia.',
     discipline: 'Web app',
@@ -135,6 +135,33 @@ export const projects: Project[] = [
     url: 'https://amadeo-shoes.vercel.app',
     image: '/projects/amadeo-shoes.png',
     imageNote: 'FIG. 01 / STOREFRONT',
+  },
+  {
+    id: 'quran-okasha',
+    name: 'Quran App ',
+    summary:
+      'A Quran and prayer companion mobile app built around recitations by Muhammed Okasha Badjie, with reading, background audio, offline downloads, prayer times, tafsir and daily tools.',
+    discipline: 'Mobile app',
+    role: 'Full-stack developer',
+    year: '2026',
+    challenge:
+      'Listeners wanted a simple way to follow Muhammed Okasha Badjie’s recitations and keep up with daily worship without jumping between separate Quran, prayer-time and study apps. The app also needed a way to add reciters, tafsir and audio links over time without shipping a new build to the app stores.',
+    approach:
+      'I built the app in Expo and React Native with Expo Router and TypeScript, backed by TanStack Query and expo-audio. The home screen shows the Hijri date, next-prayer countdown, daily prayer times and an opening streak; the Quran tab combines 114-surah reading with reciter audio, playback controls and offline downloads. Tafsir, Hadith, Tasbi, Qibla, Zakat and Dawah screens extend the experience, while a small Next.js admin commits reciter, scholar and tafsir content to JSON files on GitHub, which the app fetches and caches through jsDelivr with bundled fallbacks.',
+    heading: 'Daily worship and recitations in one app',
+    decisions: [
+      [
+        'Treat content as data, not releases',
+        'Reciters, their available surahs and audio URLs live in versioned JSON files served through jsDelivr, so adding Muhammed Okasha Badjie’s next surah is a content update rather than an app-store release; offline downloads keep playback working without a connection.',
+      ],
+      [
+        'Keep playback global across screens',
+        'A single audio provider wraps the router, holding the active reciter, surah queue and playback state while screens come and go; tafsir uses the same controller with its own ordered item list and stable download keys.',
+      ],
+    ],
+    image: '/projects/quran-okasha.png',
+    imageNote: 'FIG. 01 / PRAYER TIMES & QURAN',
+    url: 'https://github.com/mahad8v/Muhammed-Okasha',
   },
   {
     id: 'portfolio-v1',

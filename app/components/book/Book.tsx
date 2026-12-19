@@ -15,6 +15,7 @@ import {
   type ArchivePage,
 } from '@/components/spreads/pagination';
 import { projects } from '@/data/projects';
+import { publishBookState } from '@/components/three/bookState';
 
 type Phase = 'closed' | 'opening' | 'open';
 const canAnimate = () =>
@@ -182,6 +183,10 @@ export default function Book() {
           Math.max(1 / (spreadCount - 1), page / (spreadCount - 1)),
         );
 
+  useEffect(() => {
+    publishBookState({ phase, progress });
+  }, [phase, progress]);
+
   return (
     <div className="mx-auto max-w-[1440px] px-4 md:px-[6.67%]">
       <div
@@ -220,12 +225,16 @@ export default function Book() {
         <div
           className={`h-full min-h-0 overflow-hidden ${shown ? '' : 'max-lg:hidden lg:invisible'}`}
         >
-          <Sheet side="left" progress={progress}>{left}</Sheet>
+          <Sheet side="left" progress={progress}>
+            {left}
+          </Sheet>
         </div>
         <div
           className={`h-full min-h-0 overflow-hidden ${shown || phase === 'opening' ? '' : 'max-lg:hidden lg:invisible'}`}
         >
-          <Sheet side="right" progress={progress}>{right}</Sheet>
+          <Sheet side="right" progress={progress}>
+            {right}
+          </Sheet>
         </div>
 
         {!shown && (

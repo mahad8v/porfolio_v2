@@ -1,6 +1,12 @@
 import FitScreen from '@/components/layout/FitScreen';
 import Book from '@/components/book/Book';
+import BookAtmosphere from '@/components/three/BookAtmosphere';
 
 export default function Home() {
-  return <FitScreen><Book /></FitScreen>;
+  return (
+    <>
+      <BookAtmosphere />
+      <FitScreen><Book /></FitScreen>
+    </>
+  );
 }

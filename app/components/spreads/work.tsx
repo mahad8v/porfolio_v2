@@ -41,8 +41,8 @@ export function WorkIntro({ go }: { go: Go }): ReactNode {
     <>
       <Row top a="PERSONAL DOSSIER" b="03 / PROJECTS" />
       <p className={`mt-12 ${mono}`}>A SOFTWARE PORTFOLIO / VOL. 01</p>
-      <h1 className="mt-5 font-serif text-[45px] leading-[.9] lg:text-[45px]">
-        Projects<em>.</em>
+      <h1 className="mt-5  text-[34px] leading-[.9] lg:text-[34px]">
+        Projects
       </h1>
       <p className={`mt-10 max-w-[380px] text-[17px] ${body}`}>
         A closer look at some of the products I have built and the decisions

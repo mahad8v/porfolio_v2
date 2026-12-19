@@ -12,16 +12,14 @@ export default function resume(): Spread {
       <>
         <Row top a="PERSONAL DOSSIER" b="01 / PROFILE" />
         <Title a={profile.first} b={profile.last} />
-        <p className="mt-5 font-serif text-3xl text-[#4d5a40]">
-          {profile.role}
-        </p>
+        <p className="mt-5 text-2xl text-[#4d5a40]">{profile.role}</p>
         <p className={`mt-4 max-w-[430px] text-[14.5px] ${body}`}>
           {profile.about}
         </p>
         <p className={`mt-4 ${mono}`}>● {profile.location.toUpperCase()}</p>
         {projects.length > 0 && (
           <>
-            <h2 className={`mt-6 border-t pt-4 font-serif text-[34px] ${line}`}>
+            <h2 className={`mt-6 border-t pt-4  text-[34px] ${line}`}>
               Projects
             </h2>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
@@ -45,9 +43,7 @@ export default function resume(): Spread {
     right: (
       <>
         <Row top a="CURRICULUM VITAE" b="02 / RÉSUMÉ" />
-        <h2 className="mt-4 mb-2 font-serif text-[48px] leading-tight">
-          Experience
-        </h2>
+        <h2 className="mt-4 mb-2 text-[34px] leading-tight">Experience</h2>
         {jobs.map(([date, title, company, text]) => (
           <article
             key={company}
@@ -65,7 +61,7 @@ export default function resume(): Spread {
           <b>Also:</b> {alsoWorked.join(' · ')}
         </p>
         <div className={`border-t pt-3 ${line}`}>
-          <h2 className="font-serif text-[34px] leading-tight">Skills</h2>
+          <h2 className=" text-[34px] leading-tight">Skills</h2>
           <div className="mt-2 grid gap-x-8 gap-y-3 text-[13.5px] leading-5 sm:grid-cols-2">
             {skills.map(([k, v]) => (
               <p key={k}>
