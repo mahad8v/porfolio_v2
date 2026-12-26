@@ -80,7 +80,7 @@ export const projects: Project[] = [
     ],
     image: '/projects/turfaura.png',
     imageNote: 'FIG. 01 / PITCH MARKETPLACE',
-    url: 'https://turfaura.vercel.app',
+    url: 'https://turfaura-edif.vercel.app/',
   },
   {
     id: 'dinehub',
